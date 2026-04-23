@@ -2,7 +2,7 @@ import Topic from "../models/Topic.js";
 import Timeline from "../models/Timeline.js";
 
 export const insertTopic = async (req, res) => {
-    const { topicName } = req.body
+    const { topicName, genre, governmentAuthority } = req.body
 
     try {
         if (!topicName) {
@@ -12,7 +12,9 @@ export const insertTopic = async (req, res) => {
         if (topic) return res.status(400).json({ message: "Topic name already exists" })
 
         const newTopic = new Topic({
-            topicName
+            topicName,
+            genre: genre || "General",
+            governmentAuthority: governmentAuthority || "Unknown Authority"
         })
 
         if (newTopic) {
@@ -21,7 +23,8 @@ export const insertTopic = async (req, res) => {
 
             res.status(201).json({ //status code 201 means successfully created
                 _id: newTopic._id,
-                name: newTopic.topicName
+                name: newTopic.topicName,
+                genre: newTopic.genre
             });
         } else {
             res.status(400).json({ message: "Invalid topic" })

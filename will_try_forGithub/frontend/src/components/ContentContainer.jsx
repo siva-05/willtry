@@ -25,11 +25,11 @@ function ChatContainer() {
   }, [timelines]);
 
   return (
-    <>
+    <div className="flex flex-col w-full h-full overflow-hidden">
       <ContentHeader />
-      <div className="flex-1 px-6 overflow-y-auto py-8">
+      <div className="flex-1 px-3 md:px-6 overflow-y-auto py-4 md:py-8 w-full">
 
-        {timelines.length > 0 && !isTimelinesLoading ? (<div className="tabs tabs-boxed bg-transparent p-2 m-2">
+        {timelines.length > 0 && !isTimelinesLoading ? (<div className="tabs tabs-boxed bg-transparent p-1 md:p-2 m-1 md:m-2">
           <ul className="timeline timeline-snap-icon max-md:timeline-compact timeline-vertical">
             {timelines.map((timeline, index) => (
 
@@ -54,13 +54,13 @@ function ChatContainer() {
                 <div
                   className={
                     index % 2 === 0
-                      ? "timeline-start mb-10 md:text-end"
-                      : "timeline-end md:mb-10"
+                      ? "timeline-start mb-6 md:mb-10 md:text-end text-sm md:text-base"
+                      : "timeline-end md:mb-10 mb-6 text-sm md:text-base"
                   }
                 >
-                  <time className="font-mono italic">{timeline.date}={index}</time>
-                  <div className="text-lg font-black">{timeline.title}</div>
-                  {timeline.description}
+                  <time className="font-mono italic text-xs md:text-sm">{timeline.date}</time>
+                  <div className="text-base md:text-lg font-black">{timeline.title}</div>
+                  <p className="text-xs md:text-sm text-slate-300">{timeline.description}</p>
                 </div>
 
                 <hr />
@@ -78,7 +78,7 @@ function ChatContainer() {
       </div>
       {!isTimelinesLoading && timelines.length > 0 && <ContentFooter />}
 
-    </>
+    </div>
   );
 }
 

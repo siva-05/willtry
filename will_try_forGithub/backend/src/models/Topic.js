@@ -8,6 +8,16 @@ const topicSchema = new mongoose.Schema(
       unique: true,
       trim: true,
     },
+    genre: {
+      type: String,
+      default: "General",
+      trim: true,
+    },
+    governmentAuthority: {
+      type: String,
+      default: "Unknown Authority",
+      trim: true,
+    },
     isActive: {
       type: Boolean,
       default: true,

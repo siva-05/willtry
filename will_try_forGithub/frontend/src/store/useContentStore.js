@@ -18,10 +18,12 @@ export const useContentStore = create((set, get) => ({
   setActiveTab: (tab) => set({ activeTab: tab }),
   setSelectedTopic: (selectedTopic) => set({ selectedTopic }),
 
-  getAllTopics: async () => { //need to work
+  getAllTopics: async (filters = {}) => { //need to work
     set({ s: true });
     try {
-      const res = await axiosInstance.get("/data/topics");
+      const queryParams = new URLSearchParams(filters).toString();
+      const url = queryParams ? `/data/topics?${queryParams}` : "/data/topics";
+      const res = await axiosInstance.get(url);
       set({ allTopics: res.data });
     } catch (error) {
       toast.error(error.response.data.message);

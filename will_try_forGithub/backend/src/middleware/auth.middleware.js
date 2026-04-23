@@ -4,6 +4,10 @@ import User from "../models/User.js";
 import { ENV } from "../lib/env.js";
 
 export const protectRoute = async (req, res, next) => {
+  if (ENV.DISABLE_AUTH) {
+    return next();
+  }
+
   try {
     const token = req.cookies.jwt;
     if (!token) return res.status(401).json({ message: "Unauthorized - No token provided" });
